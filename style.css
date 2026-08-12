@@ -1,0 +1,699 @@
+/* ==========================================================================
+   Custom properties
+   ========================================================================== */
+
+:root {
+  --color-red: #FF4438;
+  --color-ink: #161616;
+  --color-ink-soft: #5C5C5C;
+  --color-bg: #FFFFFF;
+  --color-bg-off: #F7F5F1;
+  --color-border: rgba(22, 22, 22, 0.12);
+
+  --font-display: "Big Shoulders Display", sans-serif;
+  --font-body: "Archivo", sans-serif;
+  --font-accent: "Montserrat", sans-serif;
+
+  --fs-hero: clamp(2.75rem, 1.5rem + 5vw, 6rem);
+  --fs-h2: clamp(2rem, 1rem + 3.5vw, 3.5rem);
+  --fs-subhead: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+  --fs-view-count: clamp(1.25rem, 1rem + 0.7vw, 1.6rem);
+
+  --measure: 65ch;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+
+  --header-height: 64px;
+  --content-max: 1120px;
+
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-base: 450ms;
+
+  --radius-card: 16px;
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body { overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Base typography
+   ========================================================================== */
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+h2 { position: relative; padding-bottom: var(--space-3); }
+
+h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  background: var(--color-red);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Logo mark + club crest (shared circular media component)
+   ========================================================================== */
+
+.logo-mark, .crest {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-mark { width: 40px; height: 40px; background: var(--color-red); }
+
+/* Original hero size was 112px. +40% = 157px, held back to 132px on small
+   phones so the taller logo doesn't push the text block below the fold. */
+.logo-mark--hero { width: 132px; height: 132px; margin-inline: auto; }
+
+@media (min-width: 480px) {
+  .logo-mark--hero { width: 157px; height: 157px; }
+}
+
+.crest {
+  width: 96px;
+  height: 96px;
+  border-radius: 0;
+}
+
+.crest--featured {
+  width: 179px;
+  height: 179px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+.logo-mark__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.crest__img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+/* Area compensation: round badges (OM, Toulouse) already fill a 76% box.
+   Taller/narrower badges are scaled up per-club so their rendered area
+   reads as comparable, rather than just matching height. Targeted by file
+   name since that's already unique per club — no HTML changes needed. */
+.crest__img[src$="angers.png"],
+.crest__img[src$="lyon.png"],
+.crest__img[src$="auxerre.png"],
+.crest__img[src$="le-havre.png"],
+.crest__img[src$="rennes.png"] {
+  width: 85%;
+  height: 85%;
+}
+
+.crest__img[src$="metz.png"],
+.crest__img[src$="lens.png"] {
+  width: 88%;
+  height: 88%;
+}
+
+.crest__img[src$="monaco.png"] {
+  width: 87%;
+  height: 87%;
+}
+
+.logo-mark__fallback, .crest__fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+}
+
+.logo-mark__fallback {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #fff;
+  font-size: 0.95em;
+}
+
+.crest__fallback {
+  font-family: var(--font-accent);
+  font-weight: 900;
+  color: var(--color-ink-soft);
+  font-size: 1rem;
+}
+
+.logo-mark.is-broken .logo-mark__img,
+.crest.is-broken .crest__img { display: none; }
+
+.logo-mark.is-broken .logo-mark__fallback,
+.crest.is-broken .crest__fallback { display: flex; }
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-height);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.site-header__inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  height: 100%;
+  padding-inline: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__logo { display: block; line-height: 0; margin-left: -6px; }
+
+.site-header__nav { display: flex; gap: var(--space-2); }
+
+@media (min-width: 480px) {
+  .site-header__nav { gap: var(--space-4); }
+}
+
+.site-header__nav a {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  padding-block: var(--space-1);
+  position: relative;
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+@media (min-width: 480px) {
+  .site-header__nav a { font-size: 0.95rem; }
+}
+
+.site-header__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--color-red);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.site-header__nav a:hover,
+.site-header__nav a:focus-visible {
+  color: var(--color-red);
+  outline: none;
+}
+
+.site-header__nav a:hover::after,
+.site-header__nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-inline: var(--space-3);
+  padding-block: var(--space-6);
+  padding-top: var(--header-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+}
+
+.hero__name {
+  font-size: var(--fs-hero);
+  margin-top: var(--space-4);
+}
+
+.hero__subhead {
+  font-weight: 500;
+  font-size: var(--fs-subhead);
+  color: var(--color-ink-soft);
+  letter-spacing: 0.01em;
+}
+
+.hero__body {
+  color: var(--color-ink-soft);
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Collaborations
+   ========================================================================== */
+
+section { scroll-margin-top: var(--header-height); }
+
+.collabs {
+  padding-block: var(--space-7);
+  padding-inline: var(--space-3);
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.collabs__heading {
+  font-family: var(--font-accent);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  margin-bottom: var(--space-5);
+}
+
+.collabs__heading::after {
+  display: none;
+}
+
+.collabs__featured {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.collabs__featured-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.collabs__stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .collabs__stats {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    margin-left: auto;
+    gap: var(--space-4);
+  }
+}
+
+.collabs__stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.collabs__stat-number {
+  font-family: var(--font-accent);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1;
+  color: var(--color-red);
+}
+
+.collabs__stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-soft);
+  margin-top: var(--space-1);
+}
+
+.collabs__stat-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .collabs__stat-divider {
+    width: 1px;
+    height: 40px;
+  }
+}
+
+.collabs__club-name {
+  font-family: var(--font-accent);
+  font-weight: 900;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.collabs__followers {
+  color: var(--color-ink-soft);
+  margin-top: var(--space-1);
+}
+
+.collabs__followers .stat {
+  color: var(--color-red);
+  font-weight: 900;
+  font-family: var(--font-accent);
+  font-size: 1.8em;
+}
+
+.collabs__sublabel {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-3);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .video-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+}
+
+.video-card__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+  text-align: center;
+  transition: transform var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard);
+}
+
+.video-card__link:hover,
+.video-card__link:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -16px rgba(22, 22, 22, 0.25);
+  border-color: var(--color-red);
+  outline: none;
+}
+
+.video-card__link:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.video-card__matchup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.video-card__vs {
+  font-family: var(--font-accent);
+  font-weight: 900;
+  color: var(--color-ink);
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
+}
+
+.video-card__views-number {
+  display: block;
+  font-family: var(--font-accent);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1;
+  color: var(--color-red);
+}
+
+.video-card__views-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-soft);
+  margin-top: var(--space-1);
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+/* Desktop/tablet: the section is pinned to exactly one viewport height so
+   scrolling into it fully replaces the Collaborations grid, with no internal
+   scroll. Mobile deliberately keeps natural (auto) height — see the note
+   further down — so a small screen just scrolls normally instead of
+   squeezing the form. */
+@media (min-width: 768px) {
+  .contact {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.contact__banner {
+  background: var(--color-bg-off);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.contact__headline {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  font-size: var(--fs-h2);
+  padding-bottom: 0;
+}
+
+.contact__headline::after {
+  display: none;
+}
+
+.contact__grid {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+  padding-bottom: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .contact__grid { grid-template-columns: 1fr 1.4fr; gap: var(--space-4); }
+}
+
+.contact__info-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--space-1);
+}
+
+.contact__info p:not(.contact__info-heading) { color: var(--color-ink-soft); max-width: 40ch; }
+
+.contact__info a {
+  color: var(--color-red);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.contact__form { display: flex; flex-direction: column; gap: 0.65rem; }
+
+.contact__form-legend { font-size: 0.8rem; color: var(--color-ink-soft); }
+
+.field { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.field label { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.01em; }
+
+.field input, .field textarea {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  background: var(--color-bg-off);
+  font-size: 1rem;
+  resize: vertical;
+  transition: border-color var(--duration-base) var(--ease-standard);
+}
+
+.field input:focus-visible, .field textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-red);
+}
+
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+  border-color: var(--color-red);
+}
+
+.field__error {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-red);
+  min-height: 0;
+}
+
+.btn--submit {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+  padding: 0.65rem 2.5rem;
+  background: var(--color-ink);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-standard);
+}
+
+.btn--submit:hover, .btn--submit:focus-visible {
+  background: var(--color-red);
+  outline: none;
+}
+
+.btn--submit:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.btn--submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.contact__form-status {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 1.4em;
+}
+
+.contact__form-status.is-success,
+.contact__form-status.is-error {
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--color-red);
+}
+
+.contact__form-status.is-success { color: var(--color-ink); }
+.contact__form-status.is-error { color: var(--color-red); }
+
+/* ==========================================================================
+   Scroll reveal + motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, html.js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Desktop refinements
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .collabs { padding-block: var(--space-8); }
+}

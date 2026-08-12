@@ -1,0 +1,55 @@
+# CLAUDE.md
+
+Instructions pour travailler sur ce projet.
+
+## 1. Contexte
+
+Portfolio one-page statique pour **Star.Football**, créateur de contenu football au format court (TikTok/Reels). Objectif : démarcher des clubs de football professionnels à l'international par DM/email — le site doit convaincre en quelques secondes, y compris sur mobile.
+
+La collaboration active avec l'**Olympique de Marseille** (posts sur le compte TikTok officiel du club) est la pièce maîtresse du site et occupe un bloc dédié, mis en avant au-dessus de la grille de vidéos.
+
+Le site est **entièrement en anglais, sans aucune exception** — copy, labels de formulaire, messages d'erreur, tout (`<html lang="en">`).
+
+Stack : HTML/CSS/JS statique (`index.html`, `style.css`, `script.js`), aucun framework, aucune étape de build. Formulaire de contact géré par Netlify Forms (ne fonctionne qu'une fois le site déployé sur Netlify).
+
+## 2. Identité visuelle
+
+**Palette** — strictement rouge / blanc / noir, aucune autre couleur. Définie dans `:root` (`style.css`) :
+- `--color-red: #FF4438` — accent uniquement (liens, hover, compteurs, focus)
+- `--color-ink: #161616` / `--color-ink-soft: #5C5C5C` — texte
+- `--color-bg: #FFFFFF` / `--color-bg-off: #F7F5F1` — fonds
+- `--color-border: rgba(22, 22, 22, 0.12)` — bordures (déclinaison du noir)
+
+**Polices** — 3 familles Google Fonts chargées (`--font-display`, `--font-body`, `--font-accent`), un rôle fixe par section :
+- **Hero (About)** : `--font-display` = "Big Shoulders Display" (800/900) pour le nom "Star.Football" (h1) ; `--font-body` = "Archivo" pour le sous-titre et le paragraphe.
+- **Collaborations** : `--font-accent` = "Montserrat" (900) pour tout ce qui doit dominer visuellement — titre "Collaborations", les deux stats du bloc OM, "6.2M", le nom du club, le VS, les compteurs de vues des cartes. Les libellés secondaires (labels des stats, "followers", "views") restent en `--font-body` (Archivo).
+  - **"THE VIDEOS — 2025/2026" garde sa police d'origine (`--font-body`, Archivo)** — ne jamais la faire basculer sur `--font-accent`, même si d'autres éléments de la section changent de police.
+- **Contact** : `--font-display` pour le titre "Let's work together.", l'intertitre "Inquiries:" et le bouton "Send" ; `--font-body` pour les champs et le texte courant.
+
+## 3. Hiérarchie des tailles
+
+- Sur chaque carte vidéo, le **compteur de vues domine** : `.video-card__views-number` (`clamp(1.75rem, 1.2rem + 2vw, 2.5rem)`, 900, rouge) est le plus gros élément de la carte.
+- Le **VS reste secondaire par rapport aux écussons** : `.video-card__vs` (`clamp(1.25rem, 1rem + 0.8vw, 1.5rem)`) est nettement plus petit que les écussons de 96px qui l'encadrent, et resserré contre eux.
+- Dans le bloc OM, **"6.2M" est plus gros que "followers"** : `.collabs__followers .stat` est à `1.8em` (~1.8× le texte du paragraphe parent), en rouge et en gras — "followers" reste au corps de texte normal.
+- Les deux stats animées du bloc OM (`.collabs__stat-number`, 15.2M / 1.7M) partagent exactement la même taille que les compteurs de vues des cartes (même `clamp`) — c'est le même niveau hiérarchique de "gros chiffre rouge" répété à deux endroits du site.
+
+## 4. Règles des écussons
+
+- Fichiers **PNG à fond transparent**, dans `assets/crests/`, noms figés : `om.png`, `monaco.png`, `angers.png`, `lens.png`, `lyon.png`, `toulouse.png`, `auxerre.png`, `metz.png`, `le-havre.png`, `rennes.png`.
+- **Aucun fond ni cercle derrière les écussons** : `.crest` n'a ni `background` ni `border`, l'écusson est posé directement sur le blanc. Seul `.crest--featured` (le grand écusson OM du bloc mis en avant) garde une bordure fine neutre + coins arrondis — exception volontaire propre à ce bloc, pas la règle générale.
+- Les **écussons de forme verticale/étroite sont agrandis** pour compenser une surface perçue plus faible que les écussons ronds, via des règles CSS ciblées par nom de fichier (`.crest__img[src$="..."]`) : 85% pour Angers/Lyon/Auxerre/Le Havre/Rennes, 87% pour Monaco, 88% pour Metz/Lens, contre 76% pour les écussons ronds (OM, Toulouse). Ne jamais revenir à un pourcentage uniforme unique : les écussons n'ont pas tous la même proportion de contenu utile dans leur cadre.
+- Si une image ne charge pas, un fallback avec les initiales du club s'affiche automatiquement (`.crest__fallback`) — jamais d'icône d'image cassée.
+
+## 5. Animations
+
+- Seules les **deux stats du bloc OM** (`data-count-to="15200000"` = 15.2M Total views, `data-count-to="1700000"` = 1.7M Avg per video) sont animées en compteur, via `setupStatCounters()` dans `script.js`.
+- **Jamais** sur les 9 compteurs de vues des cartes vidéo, **jamais** sur le "6.2M" de `.collabs__followers` — ces éléments n'ont pas d'attribut `data-count-to`, c'est ce qui les exclut du script (le sélecteur est `.collabs__stat-number[data-count-to]`).
+- Déclenchement une seule fois au scroll (`IntersectionObserver`, seuil 0.15), easing `easeInOutQuint`, durée 1200ms. Respecte `prefers-reduced-motion` : la valeur finale s'affiche directement, sans animation, si l'utilisateur l'a désactivée.
+
+## 6. À ne pas faire
+
+- N'invente aucun chiffre ni contenu que je n'ai pas fourni (vues, followers, texte, URLs).
+- N'ajoute aucune couleur en dehors des variables déjà définies dans `:root` (`--color-red`, `--color-ink`, `--color-ink-soft`, `--color-bg`, `--color-bg-off`, `--color-border`).
+- N'ajoute aucune section au site au-delà des trois existantes (About, Collaborations, Contact) sans demande explicite.
+- N'installe aucune dépendance (librairie, framework, outil de build) sans me demander d'abord — le site reste volontairement statique et sans build step.
+- Ne modifie jamais les fichiers images eux-mêmes (logo, écussons) — seuls le CSS et le HTML peuvent ajuster leur affichage (taille, recadrage, fallback) ; les fichiers sources restent tels que je les fournis.
