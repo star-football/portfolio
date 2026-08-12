@@ -39,7 +39,7 @@
   function setupScrollReveal() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    document.querySelectorAll('.reveal-group').forEach((group) => {
+    document.querySelectorAll('.reveal-group:not(.hero)').forEach((group) => {
       const items = Array.from(group.querySelectorAll('.reveal'));
       const isGrid = group.classList.contains('video-grid');
       items.forEach((el, i) => {
@@ -49,7 +49,7 @@
     });
 
     if (reduceMotion || !('IntersectionObserver' in window)) {
-      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      document.querySelectorAll('.reveal-group:not(.hero) .reveal').forEach((el) => el.classList.add('is-visible'));
       return;
     }
 
@@ -62,7 +62,46 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    document.querySelectorAll('.reveal-group:not(.hero) .reveal').forEach((el) => io.observe(el));
+  }
+
+  // Hero reveal is gated separately from setupScrollReveal(): the hero sits
+  // in the initial viewport, so a scroll IntersectionObserver would fire
+  // almost immediately — before the display font has loaded on a cold
+  // cache — and the animation would run against the fallback font. Instead
+  // it waits on a set of readiness gates (currently just the display font)
+  // plus a safety timeout, so it plays reliably every time.
+  function setupHeroReveal() {
+    const heroGroup = document.querySelector('.hero.reveal-group');
+    if (!heroGroup) return;
+
+    const items = Array.from(heroGroup.querySelectorAll('.reveal'));
+    items.forEach((el, i) => {
+      el.style.setProperty('--reveal-delay', `${Math.min(i, 6) * 80}ms`);
+    });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      items.forEach((el) => el.classList.add('is-visible'));
+    };
+
+    const gates = [];
+    if (document.fonts && document.fonts.ready) {
+      gates.push(document.fonts.ready);
+    }
+    // Future gates (e.g. a hero background image) can be pushed onto this
+    // array without restructuring the reveal/timeout logic below.
+
+    Promise.all(gates).then(reveal);
+    window.setTimeout(reveal, 2000);
   }
 
   // Count-up animation for the OM block stats only (15.2M / 1.7M) — every
@@ -203,6 +242,7 @@
   wireVideoLinks();
   setupImageFallbacks();
   setupScrollReveal();
+  setupHeroReveal();
   setupStatCounters();
   setupContactForm();
 })();
