@@ -90,15 +90,12 @@
     const reveal = () => {
       if (revealed) return;
       revealed = true;
-      // Two nested rAFs guarantee the hidden state has been painted at
-      // least once before .is-visible lands, even on a warm cache where
-      // fonts.ready can resolve before the first paint — otherwise the
-      // CSS transition has nothing to transition from and never runs.
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          items.forEach((el) => el.classList.add('is-visible'));
-        });
-      });
+      // Force a synchronous reflow so the hidden state (opacity:0,
+      // translateY) is guaranteed to have been painted before .is-visible
+      // triggers the transition — rAF alone doesn't guarantee a paint
+      // boundary, since browsers may batch nested rAFs into one frame.
+      void heroGroup.offsetHeight;
+      items.forEach((el) => el.classList.add('is-visible'));
     };
 
     const gates = [];
