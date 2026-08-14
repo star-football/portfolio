@@ -90,7 +90,15 @@
     const reveal = () => {
       if (revealed) return;
       revealed = true;
-      items.forEach((el) => el.classList.add('is-visible'));
+      // Two nested rAFs guarantee the hidden state has been painted at
+      // least once before .is-visible lands, even on a warm cache where
+      // fonts.ready can resolve before the first paint — otherwise the
+      // CSS transition has nothing to transition from and never runs.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          items.forEach((el) => el.classList.add('is-visible'));
+        });
+      });
     };
 
     const gates = [];
