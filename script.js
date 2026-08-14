@@ -90,11 +90,6 @@
     const reveal = () => {
       if (revealed) return;
       revealed = true;
-      // Force a synchronous reflow so the hidden state (opacity:0,
-      // translateY) is guaranteed to have been painted before .is-visible
-      // triggers the transition — rAF alone doesn't guarantee a paint
-      // boundary, since browsers may batch nested rAFs into one frame.
-      void heroGroup.offsetHeight;
       items.forEach((el) => el.classList.add('is-visible'));
     };
 
