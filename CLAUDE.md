@@ -45,6 +45,8 @@ Stack : HTML/CSS/JS statique (`index.html`, `style.css`, `script.js`), aucun fra
 - Seules les **deux stats du bloc OM** (`data-count-to="15200000"` = 15.2M Total views, `data-count-to="1700000"` = 1.7M Avg per video) sont animées en compteur, via `setupStatCounters()` dans `script.js`.
 - **Jamais** sur les 9 compteurs de vues des cartes vidéo, **jamais** sur le "6.2M" de `.collabs__followers` — ces éléments n'ont pas d'attribut `data-count-to`, c'est ce qui les exclut du script (le sélecteur est `.collabs__stat-number[data-count-to]`).
 - Déclenchement une seule fois au scroll (`IntersectionObserver`, seuil 0.15), easing `easeInOutQuint`, durée 1200ms. Respecte `prefers-reduced-motion` : la valeur finale s'affiche directement, sans animation, si l'utilisateur l'a désactivée.
+- Le **reveal du hero** (`.hero.reveal-group`) est un cas à part : il utilise une animation `@keyframes` (`hero-reveal`) et non une `transition` CSS, déclenchée dès que `document.fonts.ready` est résolu (avec un timeout de secours de 2000ms pour ne jamais bloquer l'affichage). Les `transitions` classiques se sont révélées peu fiables pour le hero car il est déjà dans le viewport au chargement — il n'y a pas de scroll pour déclencher un `IntersectionObserver` de façon fiable.
+- **Tous les autres `.reveal-group`** de la page (hors hero) utilisent le mécanisme `IntersectionObserver` + `transition` CSS classique (scroll-triggered), pas les `@keyframes`. Ne jamais uniformiser ces deux mécanismes : l'exception hero est volontaire et documentée dans `style.css`.
 
 ## 6. À ne pas faire
 
