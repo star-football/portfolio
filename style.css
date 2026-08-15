@@ -288,6 +288,7 @@ button:focus-visible {
    ========================================================================== */
 
 .hero {
+  position: relative;
   min-height: 100vh;
   min-height: 100svh;
   padding-inline: var(--space-3);
@@ -317,6 +318,90 @@ button:focus-visible {
   color: var(--color-ink-soft);
   max-width: var(--measure);
   margin-inline: auto;
+}
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__stat-number {
+  font-family: var(--font-accent);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1;
+  color: var(--color-red);
+}
+
+.hero__stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-soft);
+  margin-top: var(--space-1);
+}
+
+.hero__stat-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--color-border);
+}
+
+.hero__cta {
+  display: inline-block;
+  padding: 0.65rem 2.5rem;
+  border: 2px solid var(--color-red);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-red);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+  transition: background var(--duration-base) var(--ease-standard),
+              color var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard);
+}
+
+.hero__cta:hover, .hero__cta:focus-visible {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-3);
+  width: fit-content;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-soft);
+}
+
+.hero__scroll-cue::after {
+  content: '';
+  width: 1px;
+  height: 20px;
+  background: var(--color-border);
 }
 
 /* === HERO PITCH BACKGROUND — START === */
