@@ -332,7 +332,7 @@ button:focus-visible {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 1105%; /* the only value to tune */
+  width: 1200%; /* the only value to tune */
   aspect-ratio: 7680 / 2554;
   transform: translate(-50%, -50%);
   background-image: url('assets/bg/terrain.png');
