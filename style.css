@@ -386,6 +386,35 @@ html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
 }
 /* === HERO PITCH BACKGROUND — END === */
 
+/* === HERO-TO-COLLABORATIONS TRANSITION — START === */
+.hero {
+  position: relative;
+}
+
+/* rgba(236, 114, 97, …) is terrain.png's own measured average colour
+   (sampled via a 1x1 downsample), ramped through the same 0.28 opacity
+   the pitch background already uses — a spatial continuation of the
+   pitch's own fade, not a new colour. Peaks right at the hero/
+   Collaborations seam, fades back to transparent within Collaborations'
+   own top padding, well before its heading. */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -56px;
+  height: 420px;
+  background: linear-gradient(
+    to bottom,
+    rgba(236, 114, 97, 0) 0%,
+    rgba(236, 114, 97, 0.28) 85%,
+    rgba(236, 114, 97, 0) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+/* === HERO-TO-COLLABORATIONS TRANSITION — END === */
+
 /* ==========================================================================
    Collaborations
    ========================================================================== */
