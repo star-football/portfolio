@@ -331,16 +331,22 @@ button:focus-visible {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 900%; /* the only value to tune */
-  aspect-ratio: 3840 / 2554;
+  width: 1300%; /* the only value to tune */
+  aspect-ratio: 7680 / 2554;
   transform: translate(-50%, -50%);
   background-image: url('assets/bg/terrain.png');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 72%);
-          mask-image: radial-gradient(circle, #000 40%, transparent 72%);
-  opacity: 0.13; /* pitch shows through a ~87% effective white wash against the page's solid white background */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, transparent 12%, #000 33%, #000 67%, transparent 88%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 55%, transparent 92%, transparent 100%);
+  -webkit-mask-composite: source-over, source-in;
+          mask-image:
+    linear-gradient(to right, transparent 0%, transparent 12%, #000 33%, #000 67%, transparent 88%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 55%, transparent 92%, transparent 100%);
+          mask-composite: intersect;
+  opacity: 0.22; /* moderate increase from 0.13; still reads pale, logo remains most saturated red */
   z-index: -1;
   pointer-events: none;
 }
