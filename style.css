@@ -347,9 +347,42 @@ button:focus-visible {
     linear-gradient(to right, transparent 0%, transparent 4%, #000 15%, #000 85%, transparent 96%, transparent 100%),
     linear-gradient(to bottom, #000 0%, #000 62%, transparent 98%, transparent 100%);
           mask-composite: intersect;
-  opacity: 0.22; /* moderate increase from 0.13; still reads pale, logo remains most saturated red */
+  opacity: 0.28; /* still reads pale, logo remains most saturated red */
   z-index: -1;
   pointer-events: none;
+}
+
+/* Entrance animation: driven by the same .is-visible class setupHeroReveal()
+   already adds to .logo-mark--hero (it has the .reveal class, so it's part
+   of that gate) — :has() lets us react to it with zero new JS. Longer
+   duration + a small delay than the text's --duration-base so the pitch
+   settles in behind the text rather than competing with it. */
+html.js .hero-pitch-anchor::before {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+@keyframes hero-pitch-reveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  to {
+    opacity: 0.28;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
+  animation: hero-pitch-reveal 650ms var(--ease-standard) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .hero-pitch-anchor::before {
+    opacity: 0.28 !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+    animation: none !important;
+  }
 }
 /* === HERO PITCH BACKGROUND — END === */
 
