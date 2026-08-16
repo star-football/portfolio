@@ -341,11 +341,11 @@ button:focus-visible {
   background-position: center;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, transparent 4%, #000 15%, #000 85%, transparent 96%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 62%, transparent 98%, transparent 100%);
+    linear-gradient(to bottom, #000 0%, #000 67%, transparent 80%, transparent 100%);
   -webkit-mask-composite: source-over, source-in;
           mask-image:
     linear-gradient(to right, transparent 0%, transparent 4%, #000 15%, #000 85%, transparent 96%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 62%, transparent 98%, transparent 100%);
+    linear-gradient(to bottom, #000 0%, #000 67%, transparent 80%, transparent 100%);
           mask-composite: intersect;
   opacity: 0.28; /* still reads pale, logo remains most saturated red */
   z-index: -1;
@@ -392,22 +392,24 @@ html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
 }
 
 /* rgba(236, 114, 97, …) is terrain.png's own measured average colour
-   (sampled via a 1x1 downsample), ramped through the same 0.28 opacity
-   the pitch background already uses — a spatial continuation of the
-   pitch's own fade, not a new colour. Peaks right at the hero/
-   Collaborations seam, fades back to transparent within Collaborations'
-   own top padding, well before its heading. */
+   (sampled via a 1x1 downsample) — a spatial continuation of the
+   pitch's own fade, not a new colour, at a much lower opacity than the
+   pitch's own 0.28 so it reads as ambient rather than a discrete band.
+   Peaks well above the hero/Collaborations seam and fades gradually on
+   both sides — a long, low, single hill with no plateau — reaching
+   transparent again inside Collaborations' own top padding, well
+   before its heading. */
 .hero::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -56px;
-  height: 420px;
+  bottom: -84px;
+  height: 900px;
   background: linear-gradient(
     to bottom,
     rgba(236, 114, 97, 0) 0%,
-    rgba(236, 114, 97, 0.28) 85%,
+    rgba(236, 114, 97, 0.14) 45%,
     rgba(236, 114, 97, 0) 100%
   );
   z-index: -1;
