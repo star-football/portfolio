@@ -392,16 +392,28 @@ html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
 }
 
 /* rgba(236, 114, 97, …) is terrain.png's own measured average colour
-   (sampled via a 1x1 downsample) at the pitch's own 0.30 peak opacity —
-   this is a direct continuation of the pitch's own fade, not a new
-   colour or a new hill shape. The pitch pseudo-element's own box ends
-   well above the hero/Collaborations seam (its width/position is
-   frozen, so it physically can't reach the seam), so this picks up
-   right where the pitch's own short fade-out finishes — a brief flat
-   plateau at the same opacity for a seamless, overlapping handoff (no
-   dip, no visible join, since it's the identical colour) — then a
-   long, gentle decline the rest of the way, reaching fully transparent
-   inside Collaborations' own top padding, well before its heading. */
+   (sampled via a 1x1 downsample) — a direct continuation of the
+   pitch's own fade, not a new colour.
+
+   True crossfade, not an overlapping plateau: stacking two same-colour
+   translucent layers over white does NOT add their opacities — the
+   combined coverage is 1-(1-a1)(1-a2) (order-independent, since the
+   colour is identical either way). Holding that expression constant at
+   the shared peak (0.30, so (1-a1)(1-a2) = 0.70 throughout) is what
+   keeps the density flat through the handoff instead of spiking where
+   both layers happen to be present at once.
+
+   The pitch's own vertical mask (unchanged) ramps its effective alpha
+   from 0.30 to 0 between 96%-100% of its own box, which — given this
+   element's fixed height/position — lands at 12.1%-15.1% of THIS
+   gradient. Every stop in that band below is a1 solved against the
+   pitch's own linear ramp at that point, converted to the matching a2
+   via a2 = 1 - 0.70/(1-a1), so the two curves are true complements:
+   transparent while the pitch is still at full peak, rising to exactly
+   0.30 exactly where the pitch's own box physically ends (it cannot
+   reach further — width/position are frozen), then continuing alone,
+   fading gradually to transparent inside Collaborations' own top
+   padding, well before its heading. */
 .hero::after {
   content: '';
   position: absolute;
@@ -411,8 +423,12 @@ html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
   height: 420px;
   background: linear-gradient(
     to bottom,
-    rgba(236, 114, 97, 0.30) 0%,
-    rgba(236, 114, 97, 0.30) 15%,
+    rgba(236, 114, 97, 0) 0%,
+    rgba(236, 114, 97, 0) 12.1%,
+    rgba(236, 114, 97, 0.10) 12.85%,
+    rgba(236, 114, 97, 0.18) 13.6%,
+    rgba(236, 114, 97, 0.24) 14.35%,
+    rgba(236, 114, 97, 0.30) 15.1%,
     rgba(236, 114, 97, 0) 100%
   );
   z-index: -1;
