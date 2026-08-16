@@ -403,32 +403,51 @@ html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
    keeps the density flat through the handoff instead of spiking where
    both layers happen to be present at once.
 
+   Why "height: 50vh" and not a fixed px value: this pseudo-element is
+   anchored to the hero's bottom edge, but the pitch pseudo-element is
+   anchored to the LOGO, whose distance from the hero's bottom scales
+   with viewport height V (the hero centres its content with
+   justify-content, so logo-to-seam = V/2 + a fixed constant). A fixed
+   height here previously only lined up with the pitch's edge at one
+   assumed V — for any taller viewport the pitch's real edge sat above
+   this element's top edge entirely, leaving a gap of plain white
+   between them (that was the visible band). Sizing this element as
+   50vh makes ITS top edge scale at the exact same V/2 rate as the
+   logo's position, so the vertical margin between the two stays a
+   fixed, V-independent 93.3px at any viewport height — the crossfade
+   below is built on that constant, not on a guessed viewport.
+
    The pitch's own vertical mask (unchanged) ramps its effective alpha
-   from 0.30 to 0 between 96%-100% of its own box, which — given this
-   element's fixed height/position — lands at 12.1%-15.1% of THIS
-   gradient. Every stop in that band below is a1 solved against the
-   pitch's own linear ramp at that point, converted to the matching a2
-   via a2 = 1 - 0.70/(1-a1), so the two curves are true complements:
-   transparent while the pitch is still at full peak, rising to exactly
-   0.30 exactly where the pitch's own box physically ends (it cannot
-   reach further — width/position are frozen), then continuing alone,
-   fading gradually to transparent inside Collaborations' own top
-   padding, well before its heading. */
+   from 0.30 to 0 across the final 4% of its own box — 12.53px, since
+   its box is 313.32px tall. Expressed as fixed pixel offsets from
+   THIS element's own top edge (constant regardless of V, per above):
+   that ramp runs from 80.79px (pitch still fully opaque, a1=0.30) to
+   93.32px (pitch's box physically ends, a1=0). Every stop in that
+   band is a1 read off the pitch's own linear ramp at that offset,
+   converted to the matching a2 via a2 = 1 - 0.70/(1-a1), so the two
+   curves are true complements: transparent while the pitch is still
+   at full peak, rising to exactly 0.30 exactly where the pitch's own
+   box ends (it cannot reach further — width/position are frozen).
+   Past that point only this element remains, declining the rest of
+   the way (in %, since the remaining distance to Collaborations does
+   scale with this element's own height) to transparent within
+   Collaborations' own top padding, well before its heading. */
 .hero::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   bottom: -84px;
-  height: 420px;
+  height: 50vh;
+  height: 50svh;
   background: linear-gradient(
     to bottom,
-    rgba(236, 114, 97, 0) 0%,
-    rgba(236, 114, 97, 0) 12.1%,
-    rgba(236, 114, 97, 0.10) 12.85%,
-    rgba(236, 114, 97, 0.18) 13.6%,
-    rgba(236, 114, 97, 0.24) 14.35%,
-    rgba(236, 114, 97, 0.30) 15.1%,
+    rgba(236, 114, 97, 0) 0px,
+    rgba(236, 114, 97, 0) 80.8px,
+    rgba(236, 114, 97, 0.10) 83.9px,
+    rgba(236, 114, 97, 0.18) 87.1px,
+    rgba(236, 114, 97, 0.24) 90.2px,
+    rgba(236, 114, 97, 0.30) 93.3px,
     rgba(236, 114, 97, 0) 100%
   );
   z-index: -1;
