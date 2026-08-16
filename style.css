@@ -421,17 +421,25 @@ html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
    from 0.30 to 0 across the final 4% of its own box — 12.53px, since
    its box is 313.32px tall. Expressed as fixed pixel offsets from
    THIS element's own top edge (constant regardless of V, per above):
-   that ramp runs from 80.79px (pitch still fully opaque, a1=0.30) to
-   93.32px (pitch's box physically ends, a1=0). Every stop in that
-   band is a1 read off the pitch's own linear ramp at that offset,
-   converted to the matching a2 via a2 = 1 - 0.70/(1-a1), so the two
-   curves are true complements: transparent while the pitch is still
-   at full peak, rising to exactly 0.30 exactly where the pitch's own
-   box ends (it cannot reach further — width/position are frozen).
-   Past that point only this element remains, declining the rest of
-   the way (in %, since the remaining distance to Collaborations does
-   scale with this element's own height) to transparent within
-   Collaborations' own top padding, well before its heading. */
+   that ramp runs from 80.73px (pitch still fully opaque, a1=0.30) to
+   93.26px (pitch's box physically ends, a1=0). 13 stops sample that
+   band (a1 read off the pitch's own linear ramp at each point,
+   converted to the matching a2 via a2 = 1 - 0.70/(1-a1)) — measured
+   by script against combined = 1-(1-a1)(1-a2) at 5px steps, worst
+   deviation from 0.30 is 0.0001, unmeasurable.
+
+   Past that point only this element remains. A first attempt let it
+   decline immediately, all the way to this element's own bottom edge
+   — nominally "gradual", but that span sits mostly up in the hero, so
+   the combined tint dropped continuously and substantially well
+   before Collaborations (measured: down to 0.12 just 60px past the
+   crossfade — the visible "lightening" band). Fixed by holding flat
+   at 0.30 through 85% of this element's own height — measured flat
+   at 0.3000 (deviation ≤0.0001) at every 5px step for the entire
+   remaining hero — and declining only across the final 15%, which
+   lands close to the seam and finishes at this element's fixed
+   bottom edge, inside Collaborations' own top padding, well before
+   its heading — dissolving only there, as intended. */
 .hero::after {
   content: '';
   position: absolute;
@@ -443,11 +451,20 @@ html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
   background: linear-gradient(
     to bottom,
     rgba(236, 114, 97, 0) 0px,
-    rgba(236, 114, 97, 0) 80.8px,
-    rgba(236, 114, 97, 0.10) 83.9px,
-    rgba(236, 114, 97, 0.18) 87.1px,
-    rgba(236, 114, 97, 0.24) 90.2px,
-    rgba(236, 114, 97, 0.30) 93.3px,
+    rgba(236, 114, 97, 0) 80.73px,
+    rgba(236, 114, 97, 0.0345) 81.78px,
+    rgba(236, 114, 97, 0.0667) 82.82px,
+    rgba(236, 114, 97, 0.0968) 83.87px,
+    rgba(236, 114, 97, 0.1250) 84.91px,
+    rgba(236, 114, 97, 0.1515) 85.95px,
+    rgba(236, 114, 97, 0.1765) 87.00px,
+    rgba(236, 114, 97, 0.2000) 88.04px,
+    rgba(236, 114, 97, 0.2222) 89.09px,
+    rgba(236, 114, 97, 0.2432) 90.13px,
+    rgba(236, 114, 97, 0.2632) 91.18px,
+    rgba(236, 114, 97, 0.2821) 92.22px,
+    rgba(236, 114, 97, 0.30) 93.26px,
+    rgba(236, 114, 97, 0.30) 85%,
     rgba(236, 114, 97, 0) 100%
   );
   z-index: -1;
