@@ -55,6 +55,7 @@ Stack : HTML/CSS/JS statique (`index.html`, `style.css`, `script.js`), aucun fra
 - N'ajoute aucune section au site au-delà des trois existantes (About, Collaborations, Contact) sans demande explicite.
 - N'installe aucune dépendance (librairie, framework, outil de build) sans me demander d'abord — le site reste volontairement statique et sans build step.
 - Ne modifie jamais les fichiers images eux-mêmes (logo, écussons) — seuls le CSS et le HTML peuvent ajuster leur affichage (taille, recadrage, fallback) ; les fichiers sources restent tels que je les fournis.
+  - **Exception documentée** : `assets/bg/terrain.png` a été retouché sur demande explicite pour effacer la ligne de touche blanche du bas (illisible en CSS seul, cf. historique des commits). L'original pré-retouche est conservé dans `assets/bg/terrain-original.png`. Ne pas restaurer `terrain.png` à partir de ce backup sans demande explicite — la version retouchée est la version voulue.
 
 ## 7. Hero pitch background
 
