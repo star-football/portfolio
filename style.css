@@ -341,13 +341,13 @@ button:focus-visible {
   background-position: center;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, transparent 4%, #000 15%, #000 85%, transparent 96%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 96%, transparent 100%);
+    linear-gradient(to bottom, #000 0%, #000 62%, transparent 98%, transparent 100%);
   -webkit-mask-composite: source-over, source-in;
           mask-image:
     linear-gradient(to right, transparent 0%, transparent 4%, #000 15%, #000 85%, transparent 96%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 96%, transparent 100%);
+    linear-gradient(to bottom, #000 0%, #000 62%, transparent 98%, transparent 100%);
           mask-composite: intersect;
-  opacity: 0.30; /* still reads pale, logo remains most saturated red */
+  opacity: 0.28; /* still reads pale, logo remains most saturated red */
   z-index: -1;
   pointer-events: none;
 }
@@ -368,7 +368,7 @@ html.js .hero-pitch-anchor::before {
     transform: translate(-50%, -50%) scale(1.04);
   }
   to {
-    opacity: 0.30;
+    opacity: 0.28;
     transform: translate(-50%, -50%) scale(1);
   }
 }
@@ -379,103 +379,12 @@ html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
 
 @media (prefers-reduced-motion: reduce) {
   html.js .hero-pitch-anchor::before {
-    opacity: 0.30 !important;
+    opacity: 0.28 !important;
     transform: translate(-50%, -50%) scale(1) !important;
     animation: none !important;
   }
 }
 /* === HERO PITCH BACKGROUND — END === */
-
-/* === HERO-TO-COLLABORATIONS TRANSITION — START === */
-.hero {
-  position: relative;
-}
-
-/* rgba(236, 114, 97, …) is terrain.png's own measured average colour
-   (sampled via a 1x1 downsample) — a direct continuation of the
-   pitch's own fade, not a new colour.
-
-   True crossfade, not an overlapping plateau: stacking two same-colour
-   translucent layers over white does NOT add their opacities — the
-   combined coverage is 1-(1-a1)(1-a2) (order-independent, since the
-   colour is identical either way). Holding that expression constant at
-   the shared peak (0.30, so (1-a1)(1-a2) = 0.70 throughout) is what
-   keeps the density flat through the handoff instead of spiking where
-   both layers happen to be present at once.
-
-   Why "height: 50vh" and not a fixed px value: this pseudo-element is
-   anchored to the hero's bottom edge, but the pitch pseudo-element is
-   anchored to the LOGO, whose distance from the hero's bottom scales
-   with viewport height V (the hero centres its content with
-   justify-content, so logo-to-seam = V/2 + a fixed constant, for a
-   fixed viewport WIDTH — the constant depends on rendered content
-   height, and h1 uses a vw-based clamp() so it shifts with width).
-   Sizing this element 50vh makes its top edge scale at the same V/2
-   rate as the logo's position, so the vertical margin between the two
-   is V-independent (for a given width) rather than drifting apart on
-   taller/shorter screens the way a fixed px height did originally.
-
-   The margin's actual value was corrected against real measured data
-   (getBoundingClientRect() at innerHeight=956, width=1245px) after an
-   estimated content-height (used to derive it the first time) turned
-   out to be 11px off — solely from h1's rendered height, underestimated
-   at that viewport width. Real margin = 87.50px (was assumed 93.26px).
-
-   The pitch's own vertical mask (unchanged) ramps its effective alpha
-   from 0.30 to 0 across the final 4% of its own box — 12.53px, since
-   its box is 313.32px tall. Expressed as fixed pixel offsets from THIS
-   element's own top edge: that ramp runs from 74.97px (pitch still
-   fully opaque, a1=0.30) to 87.50px (pitch's box physically ends,
-   a1=0). 13 stops sample that band (a1 read off the pitch's own linear
-   ramp at each point, converted to the matching a2 via
-   a2 = 1 - 0.70/(1-a1)) — verified against combined = 1-(1-a1)(1-a2)
-   using the real measured element positions above: flat 0.3000 (worst
-   deviation 0.0002) through the gap between the subtitle and the
-   paragraph, where the visible band actually was.
-
-   Past that point only this element remains. A first attempt let it
-   decline immediately, all the way to this element's own bottom edge
-   — nominally "gradual", but that span sits mostly up in the hero, so
-   the combined tint dropped continuously and substantially well
-   before Collaborations (measured: down to 0.12 just 60px past the
-   crossfade — the visible "lightening" band). Fixed by holding flat
-   at 0.30 through 85% of this element's own height — measured flat
-   at 0.3000 (deviation ≤0.0001) at every 5px step for the entire
-   remaining hero — and declining only across the final 15%, which
-   lands close to the seam and finishes at this element's fixed
-   bottom edge, inside Collaborations' own top padding, well before
-   its heading — dissolving only there, as intended. */
-.hero::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -84px;
-  height: 50vh;
-  height: 50svh;
-  background: linear-gradient(
-    to bottom,
-    rgba(236, 114, 97, 0) 0px,
-    rgba(236, 114, 97, 0) 74.97px,
-    rgba(236, 114, 97, 0.0345) 76.01px,
-    rgba(236, 114, 97, 0.0667) 77.06px,
-    rgba(236, 114, 97, 0.0968) 78.10px,
-    rgba(236, 114, 97, 0.1250) 79.15px,
-    rgba(236, 114, 97, 0.1515) 80.19px,
-    rgba(236, 114, 97, 0.1765) 81.23px,
-    rgba(236, 114, 97, 0.2000) 82.28px,
-    rgba(236, 114, 97, 0.2222) 83.32px,
-    rgba(236, 114, 97, 0.2432) 84.37px,
-    rgba(236, 114, 97, 0.2632) 85.41px,
-    rgba(236, 114, 97, 0.2821) 86.46px,
-    rgba(236, 114, 97, 0.30) 87.50px,
-    rgba(236, 114, 97, 0.30) 85%,
-    rgba(236, 114, 97, 0) 100%
-  );
-  z-index: -1;
-  pointer-events: none;
-}
-/* === HERO-TO-COLLABORATIONS TRANSITION — END === */
 
 /* ==========================================================================
    Collaborations
@@ -591,10 +500,16 @@ section { scroll-margin-top: var(--header-height); }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--color-ink-soft);
   margin-bottom: var(--space-3);
 }
+
+/* === NEXT SEASON SECTION — START === */
+.collabs__sublabel--next-season {
+  margin-top: var(--space-4);
+}
+/* === NEXT SEASON SECTION — END === */
 
 .video-grid {
   display: grid;
