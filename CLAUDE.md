@@ -20,10 +20,10 @@ Stack : HTML/CSS/JS statique (`index.html`, `style.css`, `script.js`), aucun fra
 - `--color-bg: #FFFFFF` / `--color-bg-off: #F7F5F1` — fonds
 - `--color-border: rgba(22, 22, 22, 0.12)` — bordures (déclinaison du noir)
 
-**Polices** — 3 familles Google Fonts chargées (`--font-display`, `--font-body`, `--font-accent`), un rôle fixe par section :
+**Polices** — 3 familles Google Fonts chargées (`--font-display`, `--font-body`/`--font-title`, `--font-accent`), un rôle fixe par section :
 - **Hero (About)** : `--font-display` = "Big Shoulders Display" (800/900) pour le nom "Star.Football" (h1) ; `--font-body` = "Archivo" pour le sous-titre et le paragraphe.
-- **Collaborations** : `--font-accent` = "Montserrat" (900) pour tout ce qui doit dominer visuellement — titre "Collaborations", les deux stats du bloc OM, "6.2M", le nom du club, le VS, les compteurs de vues des cartes. Les libellés secondaires (labels des stats, "followers", "views") restent en `--font-body` (Archivo).
-  - **"THE VIDEOS — 2025/2026" garde sa police d'origine (`--font-body`, Archivo)** — ne jamais la faire basculer sur `--font-accent`, même si d'autres éléments de la section changent de police.
+- **Collaborations** : `--font-title` réservée aux deux titres les plus imposants de la section — "Collaborations" (`.collabs__heading`) et le nom du club (`.collabs__club-name`). Actuellement = "Archivo" (même famille qu'`--font-body`, chargée séparément via des axes variables `wght`/`wdth` distincts : `font-weight: var(--font-title-weight)` = 900, `font-stretch: var(--font-title-stretch)` = 62% — condensée et noire, pas la même instance que le corps de texte). En comparaison A/B avec Anton — voir le commentaire au-dessus de `--font-title` dans `style.css` pour basculer les deux titres en une seule modification. `--font-accent` = "Montserrat" (900) pour tout le reste de ce qui doit dominer visuellement — les deux stats du bloc OM, "6.2M", le VS, les compteurs de vues des cartes. Les libellés secondaires (labels des stats, "followers", "views") restent en `--font-body` (Archivo, instance normale).
+  - **"THE VIDEOS — 2025/2026" garde sa police d'origine (`--font-body`, Archivo normale)** — ne jamais la faire basculer sur `--font-accent` ni `--font-title`, même si d'autres éléments de la section changent de police.
 - **Contact** : `--font-display` pour le titre "Let's work together.", l'intertitre "Inquiries:" et le bouton "Send" ; `--font-body` pour les champs et le texte courant.
 
 ## 3. Hiérarchie des tailles

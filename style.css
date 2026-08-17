@@ -14,9 +14,17 @@
   --font-body: "Archivo", sans-serif;
   --font-accent: "Montserrat", sans-serif;
 
+  /* Swap target for A/B comparison against Anton: change these 3 values
+     (and the Archivo/Anton line in index.html's Google Fonts link) and
+     both .collabs__heading and .collabs__club-name follow — nothing else
+     to touch. */
+  --font-title: "Archivo", sans-serif;
+  --font-title-weight: 900;
+  --font-title-stretch: 62%;
+
   --fs-hero: clamp(2.75rem, 1.5rem + 5vw, 6rem);
   --fs-h2: clamp(2rem, 1rem + 3.5vw, 3.5rem);
-  --fs-subhead: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+  --fs-subhead: clamp(1.453125rem, 1.159375rem + 1vw, 1.9375rem);
   --fs-view-count: clamp(1.25rem, 1rem + 0.7vw, 1.6rem);
 
   --measure: 65ch;
@@ -306,6 +314,15 @@ button:focus-visible {
   margin-top: var(--space-4);
 }
 
+/* === HERO WORDMARK IMAGE — START === */
+.hero__wordmark {
+  width: calc(var(--fs-hero) * 6.64); /* estimated ratio (573px / 86.3px at 1245px) — recalibrate if a measured h1 width differs */
+  aspect-ratio: 2678 / 451;
+  height: auto;
+  margin-top: var(--space-4);
+}
+/* === HERO WORDMARK IMAGE — END === */
+
 .hero__subhead {
   font-weight: 500;
   font-size: var(--fs-subhead);
@@ -318,6 +335,24 @@ button:focus-visible {
   max-width: var(--measure);
   margin-inline: auto;
 }
+
+/* === HERO SUBHEAD/BODY SIZE ADJUST — START === */
+.hero__body {
+  font-size: clamp(1rem, 0.596875rem + 1vw, 1.5rem);
+}
+/* === HERO SUBHEAD/BODY SIZE ADJUST — END === */
+
+/* === HERO VERTICAL SPACING ADJUST — START === */
+.hero__wordmark {
+  margin-top: calc(var(--space-4) + 11px);
+}
+.hero__subhead {
+  margin-top: 25px;
+}
+.hero__body {
+  margin-top: -3px;
+}
+/* === HERO VERTICAL SPACING ADJUST — END === */
 
 /* === HERO PITCH BACKGROUND — START === */
 .hero-pitch-anchor {
@@ -400,11 +435,18 @@ section { scroll-margin-top: var(--header-height); }
 }
 
 .collabs__heading {
-  font-family: var(--font-accent);
-  font-weight: 900;
+  font-family: var(--font-title);
+  font-weight: var(--font-title-weight);
+  font-stretch: var(--font-title-stretch);
   font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
   margin-bottom: var(--space-5);
 }
+
+/* === TALLER TITLES (Archivo condensed, native height) — START === */
+.collabs__heading {
+  font-size: clamp(1.75rem, 1.69375rem + 2vw, 4rem);
+}
+/* === TALLER TITLES (Archivo condensed, native height) — END === */
 
 .collabs__heading::after {
   display: none;
@@ -477,12 +519,19 @@ section { scroll-margin-top: var(--header-height); }
 }
 
 .collabs__club-name {
-  font-family: var(--font-accent);
-  font-weight: 900;
+  font-family: var(--font-title);
+  font-weight: var(--font-title-weight);
+  font-stretch: var(--font-title-stretch);
   font-size: 1.5rem;
   text-transform: uppercase;
   letter-spacing: 0.01em;
 }
+
+/* === TALLER TITLES (Archivo condensed, native height) — START === */
+.collabs__club-name {
+  font-size: clamp(1.5rem, 0.63125rem + 2vw, 2.5rem);
+}
+/* === TALLER TITLES (Archivo condensed, native height) — END === */
 
 .collabs__followers {
   color: var(--color-ink-soft);
