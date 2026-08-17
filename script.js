@@ -12,6 +12,7 @@
     7: 'https://www.tiktok.com/@om/video/7628304804690873622', // Marseille vs Metz
     8: 'https://www.tiktok.com/@om/video/7638688435435293955', // Le Havre vs Marseille
     9: 'https://www.tiktok.com/@om/video/7641300473160453408', // Marseille vs Rennes
+    10: 'https://www.tiktok.com/@om/video/7672451729685876001', // Marseille vs Athletic Bilbao
   };
 
   function wireVideoLinks() {
