@@ -23,8 +23,8 @@
   --font-title-stretch: 62%;
 
   --fs-hero: clamp(2.75rem, 1.5rem + 5vw, 6rem);
-  --fs-h2: clamp(2rem, 1rem + 4.1vw, 4.0625rem);
-  --fs-subhead: clamp(1.453125rem, 1.159375rem + 1vw, 1.9375rem);
+  --fs-h2: clamp(2rem, 1rem + 5.7vw, 5.4375rem);
+  --fs-subhead: clamp(1.453125rem, 1.159375rem + 1vw, 1.8125rem);
   --fs-view-count: clamp(1.25rem, 1rem + 0.7vw, 1.6rem);
 
   --measure: 65ch;
@@ -338,7 +338,8 @@ button:focus-visible {
 
 /* === HERO SUBHEAD/BODY SIZE ADJUST — START === */
 .hero__body {
-  font-size: clamp(1rem, 0.596875rem + 1vw, 1.5rem);
+  font-size: clamp(1rem, 0.596875rem + 1vw, 1.125rem);
+  max-width: 52ch;
 }
 /* === HERO SUBHEAD/BODY SIZE ADJUST — END === */
 
@@ -347,10 +348,10 @@ button:focus-visible {
   margin-top: calc(var(--space-4) + 11px);
 }
 .hero__subhead {
-  margin-top: 25px;
+  margin-top: 19px;
 }
 .hero__body {
-  margin-top: -3px;
+  margin-top: -10px;
 }
 /* === HERO VERTICAL SPACING ADJUST — END === */
 
@@ -663,15 +664,26 @@ section { scroll-margin-top: var(--header-height); }
   .contact__grid { grid-template-columns: 1fr 1.4fr; gap: var(--space-4); align-items: start; }
 }
 
-/* === CONTACT COPY TUNING (1190px) — START === */
+/* === CONTACT COPY TUNING (1245px) — START === */
 @media (min-width: 768px) {
-  .contact__eyebrow { font-size: 18px; }
-  .contact__headline { margin-top: -6px; }
-  .contact__intro { margin-top: -1px; }
-  .contact__direct { font-size: 18px; margin-top: -5px; }
-  .contact__info { margin-top: 23px; }
+  .contact__info {
+    display: flex;
+    flex-direction: column;
+    margin-top: 23px;
+  }
+  .contact__eyebrow { font-size: 32px; margin-top: -54px; }
+  .contact__headline { margin-top: 11px; }
+  .contact__intro { font-size: 19px; margin-top: 3px; }
+  .contact__direct { margin-top: -1px; }
+  .contact__direct-label { font-size: 14px; }
+  .contact__direct-email {
+    font-size: 20px;
+    display: inline-block;
+    margin-top: -7px;
+  }
+  .contact__form { width: 92%; margin-inline: auto; }
 }
-/* === CONTACT COPY TUNING (1190px) — END === */
+/* === CONTACT COPY TUNING (1245px) — END === */
 
 .contact__eyebrow {
   color: var(--color-red);
