@@ -863,11 +863,90 @@ section { scroll-margin-top: var(--header-height); }
   display: none;
 }
 
+/* === CONTACT HEADLINE SLIDE — START === */
+@keyframes contact-headline-slide {
+  from {
+    opacity: 0;
+    transform: translateX(60%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.contact__info.is-visible .contact__headline {
+  animation: contact-headline-slide 650ms var(--ease-standard) 0ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__info.is-visible .contact__headline {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* === CONTACT HEADLINE SLIDE — END === */
+
 .contact__intro {
   color: var(--color-ink-soft);
   max-width: 40ch;
   margin-bottom: var(--space-4);
 }
+
+/* === CONTACT INTRO EMERGE — START === */
+/* Sequenced, not blended, with .contact__info's own reveal transition:
+   animation-delay: var(--duration-base) holds this paragraph hidden
+   (via fill-mode: both) until the parent block has fully settled, then
+   it slides down and fades in on its own — no overlapping motion. */
+@keyframes contact-intro-emerge {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-6)));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact__info.is-visible .contact__intro {
+  animation: contact-intro-emerge 650ms var(--ease-standard) 560ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__info.is-visible .contact__intro {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* === CONTACT INTRO EMERGE — END === */
+
+/* === CONTACT DIRECT SLIDE — START === */
+@keyframes contact-direct-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-60%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.contact__info.is-visible .contact__direct {
+  animation: contact-direct-slide 650ms var(--ease-standard) 1210ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__info.is-visible .contact__direct {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* === CONTACT DIRECT SLIDE — END === */
 
 .contact__direct-label {
   font-size: 0.75rem;
@@ -1047,6 +1126,38 @@ html.js .hero .reveal.is-visible {
   animation: hero-reveal var(--duration-base) var(--ease-standard) var(--reveal-delay, 0ms) both;
 }
 
+/* === HERO REVEAL CHOREOGRAPHY — START === */
+@keyframes hero-reveal-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-reveal-wordmark {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.js .hero .logo-mark--hero.reveal.is-visible {
+  animation: hero-reveal-logo var(--duration-base) var(--ease-standard) var(--reveal-delay, 0ms) both;
+}
+
+html.js .hero .hero__wordmark.reveal.is-visible {
+  animation: hero-reveal-wordmark var(--duration-base) var(--ease-standard) var(--reveal-delay, 0ms) both;
+}
+/* === HERO REVEAL CHOREOGRAPHY — END === */
+
 @media (prefers-reduced-motion: reduce) {
   .reveal, html.js .reveal {
     opacity: 1 !important;
@@ -1087,12 +1198,67 @@ html.js .hero .reveal.is-visible {
     justify-content: space-between;
     gap: var(--space-4);
   }
+
+  /* === FOOTER LAYOUT TUNING (1245px) — START === */
+  .logo-mark--footer {
+    transform: translate(13px, 0) scale(1.55);
+    transform-origin: left center;
+  }
+
+  .site-footer__copyright {
+    transform: translate(332px, -2px) scale(1.24);
+    transform-origin: left center;
+  }
+
+  .site-footer__social-title {
+    transform: translate(-53px, -10px) scale(1.05);
+    transform-origin: left center;
+  }
+
+  .site-footer__social-rule {
+    transform: translate(-61px, -15px) scale(1.13);
+    transform-origin: left center;
+  }
+
+  .site-footer__icons {
+    transform: translate(-56px, -12px);
+    transform-origin: left center;
+    gap: 16px;
+  }
+
+  .site-footer__icon {
+    width: 33.9px;
+    height: 33.9px;
+  }
+  /* === FOOTER LAYOUT TUNING (1245px) — END === */
 }
 
 .logo-mark--footer {
   width: 32px;
   height: 32px;
 }
+
+/* === FOOTER SOCIAL HEADING — START === */
+.site-footer__social {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.site-footer__social-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-red);
+}
+
+.site-footer__social-rule {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--color-red);
+  margin: 0;
+}
+/* === FOOTER SOCIAL HEADING — END === */
 
 .site-footer__icons {
   display: flex;
