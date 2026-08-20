@@ -228,13 +228,11 @@ button:focus-visible {
   border-bottom: 1px solid var(--color-border);
 }
 
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .site-header {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-}
+/* === OPAQUE HEADER — START === */
+/* Backdrop-filter translucency removed: it let the hero pitch background
+   bleed through the nav bar. .site-header's base background: var(--color-bg)
+   above is now unconditional and fully opaque. */
+/* === OPAQUE HEADER — END === */
 
 .site-header__inner {
   max-width: var(--content-max);
@@ -422,6 +420,155 @@ html.js .hero-pitch-anchor:has(.logo-mark--hero.is-visible)::before {
 }
 /* === HERO PITCH BACKGROUND — END === */
 
+/* === HERO STATS BLOCK — START === */
+.hero__stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 52ch;
+  margin-inline: auto;
+  margin-top: var(--space-4);
+}
+
+.hero__stat-wrap {
+  display: flex;
+}
+
+.hero__stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  background: var(--color-bg);
+  border: 3px solid transparent;
+  border-radius: 23px;
+  padding: var(--space-3);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-red) 45%, transparent),
+    0 0 6px color-mix(in srgb, var(--color-red) 40%, transparent);
+  transition: transform var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard),
+              background var(--duration-base) var(--ease-standard);
+}
+
+.hero__stat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: linear-gradient(to bottom,
+    var(--color-red),
+    color-mix(in srgb, var(--color-red) 60%, transparent));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+          mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  transition: background 150ms;
+}
+
+.hero__stat:hover,
+.hero__stat:focus-visible {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-red) 65%, transparent),
+    0 0 10px color-mix(in srgb, var(--color-red) 55%, transparent);
+}
+
+.hero__stat:hover::before,
+.hero__stat:focus-visible::before {
+  background: var(--color-red);
+}
+
+.hero__stat-number {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-accent);
+  font-weight: 900;
+  font-size: var(--fs-view-count);
+  line-height: 1;
+  color: var(--color-red);
+}
+
+.hero__stat-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.hero__stat-digit-strip {
+  display: block;
+  transform: translateY(0);
+}
+
+.hero__stat-digit-strip span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.hero__stat-label {
+  color: var(--color-red);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+}
+
+/* Slot-machine roll: each strip repeats 0-9 three times plus one final
+   pass, and --slot-end targets the digit in that last cycle, so every
+   digit travels 30+ rows before settling — a short scroll through one
+   0-9 pass would read as a slide, not a reel. */
+@keyframes hero-stat-slot {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--slot-end)); }
+}
+
+/* Gated on the same .is-visible class setupHeroReveal() already adds to
+   .hero__stat-wrap (it carries .reveal, so it's part of that fonts.ready +
+   timeout gate) — no separate JS trigger. */
+html.js .hero__stat-wrap.is-visible .hero__stat-digit-strip {
+  animation: hero-stat-slot 1200ms cubic-bezier(0.15, 0.85, 0.25, 1) var(--slot-delay, 0ms) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__stat-digit-strip {
+    animation: none !important;
+    transform: translateY(var(--slot-end)) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero__stats {
+    flex-direction: row;
+  }
+
+  .hero__stat-wrap {
+    flex: 1 1 0;
+  }
+
+  .hero__stat {
+    padding: 29px 18px;
+  }
+
+  .hero__stat-number {
+    font-size: 49px;
+  }
+
+  .hero__stat-label {
+    font-size: 13px;
+  }
+}
+/* === HERO STATS BLOCK — END === */
+
 /* ==========================================================================
    Collaborations
    ========================================================================== */
@@ -452,6 +599,12 @@ section { scroll-margin-top: var(--header-height); }
 .collabs__heading::after {
   display: none;
 }
+
+/* === COLLABORATIONS HEADING COLOR — START === */
+.collabs__heading {
+  color: var(--color-red);
+}
+/* === COLLABORATIONS HEADING COLOR — END === */
 
 .collabs__featured {
   display: flex;
@@ -800,7 +953,9 @@ section { scroll-margin-top: var(--header-height); }
   width: 100%;
   margin-top: var(--space-1);
   padding: 0.85rem 2rem;
-  background: var(--color-red);
+  /* === SEND BUTTON COLOR INVERSION — START === */
+  background: var(--color-ink);
+  /* === SEND BUTTON COLOR INVERSION — END === */
   color: #fff;
   border: none;
   border-radius: 999px;
@@ -814,7 +969,9 @@ section { scroll-margin-top: var(--header-height); }
 }
 
 .btn--submit:hover, .btn--submit:focus-visible {
-  background: var(--color-ink);
+  /* === SEND BUTTON COLOR INVERSION — START === */
+  background: var(--color-red);
+  /* === SEND BUTTON COLOR INVERSION — END === */
   outline: none;
 }
 
@@ -906,3 +1063,72 @@ html.js .hero .reveal.is-visible {
 @media (min-width: 1024px) {
   .collabs { padding-block: var(--space-8); }
 }
+
+/* === FOOTER — START === */
+.site-footer {
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-4);
+  padding-inline: var(--space-3);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+}
+
+.logo-mark--footer {
+  width: 32px;
+  height: 32px;
+}
+
+.site-footer__icons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.site-footer__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1.25px solid var(--color-red);
+  color: var(--color-red);
+  opacity: 1;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.site-footer__icon:hover,
+.site-footer__icon:focus-visible {
+  opacity: 0.7;
+}
+
+/* === TIKTOK GLYPH SCALE — START === */
+.site-footer__icon[href*="tiktok"] svg {
+  transform: translate(-1px, 0) scale(1.37);
+  transform-origin: center;
+  overflow: visible;
+}
+/* === TIKTOK GLYPH SCALE — END === */
+
+.site-footer__copyright {
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+  margin-top: var(--space-3);
+}
+/* === FOOTER — END === */
